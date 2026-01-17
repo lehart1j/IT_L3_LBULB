@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>RGB Light Controller</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <main class="app">
+            <header class="app__header">
+                <h1>RGB Lighting Controller</h1>
+                <p class="muted">
+                    Building an API Ready payload to control a RGB Light
+                </p>
+            </header>
+
+            <section class="card">
+                <div class="controls">
+                    <div class="control">
+                        <label for="red">Red <span class="value" id="redValue">128</span></label>
+                        <input id="red" type="range" min="0" max="255" value="128" />
+                    </div>
+                    <div class="control">
+                        <label for="green">Green <span class="value" id="greenValue">128</span></label>
+                        <input id="green" type="range" min="0" max="255" value="128" />
+                    </div>
+                    <div class="control">
+                        <label for="blue">Blue <span class="value" id="blueValue">128</span></label>
+                        <input id="blue" type="range" min="0" max="255" value="128" />
+                    </div>
+                    <div class="control">
+                        <label for="brightness">Brightness <span class="value" id="brightnessValue">100</span>%</label>
+                        <input id="brightness" type="range" min="0" max="100" value="100" />
+                    </div>
+                </div>
+
+                <div class="previewWrap">
+                    <div class="preview" id="preview">
+                        <div class="preview__label">
+                            <div><strong>Preview</strong></div>
+                            <div class="muted small">HEX: <span id="hexValue">#808080</span></div>
+                        </div>
+                    </div>
+
+                    <div class="payload">
+                        <div class="payload__header">
+                            <strong>API Payload</strong>
+                            <button id="sendBtn" type="button" class="btn">Send to API</button>
+                        </div>
+                        <pre id="jsonOutput" class="codeBlock">{}</pre>
+                        <p id="status" class="status muted"></p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="app_footer muted small">
+                The API is currently simulated for this lesson, we will replace the API in the coming weeks with a real API that allows for POST & GET
+            </footer>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+</html>
